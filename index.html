@@ -313,7 +313,8 @@
     .combo-box .empty-state {
       font-size: 11px;
     }
-    /* Stacked, pre-loaded layers — opacity swap = no black flash on transition */
+    /* Stacked, pre-loaded layers — opacity swap = no black flash on transition.
+       The 16ms (1-frame at 60fps) fade smooths any sub-frame hitch during swap. */
     .combo-box .combo-layer {
       position: absolute;
       inset: 0;
@@ -323,6 +324,7 @@
       display: block;
       opacity: 0;
       pointer-events: none;
+      transition: opacity 16ms linear;
     }
     .combo-box .combo-layer.active { opacity: 1; }
 
